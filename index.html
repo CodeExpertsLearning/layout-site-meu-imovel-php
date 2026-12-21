@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meu Imóvel — Encontre seu imóvel</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased">
+    <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/80 backdrop-blur">
+      <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+        <a href="index.html" class="flex items-center gap-2 text-lg font-bold text-slate-900"
+          ><svg class="size-7 text-brand-600" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M11.47 3.84a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.06l-8.69-8.69a2.25 2.25 0 0 0-3.18 0l-8.69 8.69a.75.75 0 0 0 1.06 1.06l8.69-8.69Z"
+            ></path>
+            <path
+              d="m12 5.43 8.16 8.16.09.08v6.2c0 1.04-.84 1.88-1.88 1.88H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.63a1.88 1.88 0 0 1-1.88-1.88v-6.2l.09-.08L12 5.43Z"
+            ></path>
+          </svg>
+          Meu Imóvel</a
+        >
+        <nav class="flex items-center gap-1">
+          <a href="index.html" class="rounded-lg px-3 py-2 text-sm font-medium bg-brand-50 text-brand-700">Imóveis</a>
+
+          <a href="login.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:text-slate-900">Entrar</a
+          ><a href="cadastro.html" class="btn btn-primary ml-2">Criar conta</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <!-- Hero + busca (GET /buscar) -->
+      <section class="relative overflow-hidden bg-brand-900">
+        <div
+          class="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,oklch(0.65_0.15_165/.45),transparent_50%),radial-gradient(circle_at_80%_0%,oklch(0.6_0.15_230/.35),transparent_45%)]"
+        ></div>
+        <div class="relative mx-auto max-w-7xl px-4 pt-16 pb-24 sm:px-6">
+          <span class="inline-block rounded-full bg-white/10 px-3 py-1 text-xs font-semibold tracking-wide text-brand-100 uppercase"
+            >Casas e apartamentos</span
+          >
+          <h1 class="mt-4 max-w-2xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Encontre o imóvel ideal para você</h1>
+          <p class="mt-4 max-w-xl text-lg text-brand-100/90">Filtre por preço, quartos e banheiros e ordene como quiser.</p>
+
+          <form id="form-busca" class="card mt-10 grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-6">
+            <div>
+              <label class="label" for="preco_min">Preço mín.</label>
+              <input class="input" id="preco_min" type="number" min="0" placeholder="R$ 0" />
+            </div>
+            <div>
+              <label class="label" for="preco_max">Preço máx.</label>
+              <input class="input" id="preco_max" type="number" min="0" placeholder="Sem limite" />
+            </div>
+            <div>
+              <label class="label" for="quartos">Quartos</label>
+              <select class="input" id="quartos">
+                <option value="">Qualquer</option>
+                <option value="1">1+</option>
+                <option value="2">2+</option>
+                <option value="3">3+</option>
+                <option value="4">4+</option>
+              </select>
+            </div>
+            <div>
+              <label class="label" for="banheiros">Banheiros</label>
+              <select class="input" id="banheiros">
+                <option value="">Qualquer</option>
+                <option value="1">1+</option>
+                <option value="2">2+</option>
+                <option value="3">3+</option>
+              </select>
+            </div>
+            <div>
+              <label class="label" for="ordenacao">Ordenar por</label>
+              <select class="input" id="ordenacao">
+                <option value="id:DESC">Mais recentes</option>
+                <option value="price:ASC">Menor preço</option>
+                <option value="price:DESC">Maior preço</option>
+                <option value="imovel_area:DESC">Maior área</option>
+              </select>
+            </div>
+            <div class="flex items-end gap-2">
+              <button class="btn btn-primary w-full" type="submit">
+                <svg class="size-4" viewBox="0 0 20 20" fill="currentColor">
+                  <path
+                    fill-rule="evenodd"
+                    d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.45 4.39l3.08 3.08a.75.75 0 1 1-1.06 1.06l-3.08-3.08A7 7 0 0 1 2 9Z"
+                    clip-rule="evenodd"
+                  ></path>
+                </svg>
+                Buscar
+              </button>
+              <button class="btn btn-ghost" type="reset" title="Limpar">✕</button>
+            </div>
+          </form>
+          <p id="aviso-busca" class="mt-3 text-sm text-brand-100/80">
+            🔒 A busca no servidor (<code>/buscar</code>) exige login — sem token os filtros são aplicados localmente.
+            <a href="login.html" class="font-semibold text-white underline">Entrar</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- Listagem (GET /imoveis) -->
+      <section class="mx-auto mt-10 max-w-7xl px-4 sm:px-6">
+        <div class="mb-6 flex items-end justify-between">
+          <div>
+            <h2 class="text-2xl font-bold text-slate-900">Imóveis disponíveis</h2>
+            <p id="contador" class="text-sm text-slate-500">6 imóveis encontrados</p>
+          </div>
+        </div>
+
+        <div id="lista" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <a href="imovel.html" class="card group overflow-hidden transition hover:-translate-y-1 hover:shadow-lg">
+            <div class="relative h-48 bg-gradient-to-br from-emerald-400 to-teal-600">
+              <svg class="absolute inset-0 m-auto size-16 text-white/40" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M11.47 3.84a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.06l-8.69-8.69a2.25 2.25 0 0 0-3.18 0l-8.69 8.69a.75.75 0 0 0 1.06 1.06l8.69-8.69Z"
+                ></path>
+                <path
+                  d="m12 5.43 8.16 8.16.09.08v6.2c0 1.04-.84 1.88-1.88 1.88H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.63a1.88 1.88 0 0 1-1.88-1.88v-6.2l.09-.08L12 5.43Z"
+                ></path>
+              </svg>
+              <span class="absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-slate-700">#6</span>
+            </div>
+            <div class="p-5">
+              <p class="text-xl font-bold text-brand-700">R$&nbsp;890.000,00</p>
+              <h3 class="mt-1 line-clamp-1 font-semibold text-slate-900 group-hover:text-brand-700">Casa com piscina e área gourmet</h3>
+              <p class="mt-1 line-clamp-2 text-sm text-slate-500">Casa ampla em condomínio fechado, com piscina, churrasqueira e jardim.</p>
+              <div class="mt-4 flex gap-4 border-t border-slate-100 pt-4 text-sm text-slate-600">
+                <span title="Quartos">🛏️ 4</span>
+                <span title="Banheiros">🛁 3</span>
+                <span title="Área">📐 220 m²</span>
+              </div>
+            </div>
+          </a>
+          <a href="imovel.html" class="card group overflow-hidden transition hover:-translate-y-1 hover:shadow-lg">
+            <div class="relative h-48 bg-gradient-to-br from-violet-400 to-purple-700">
+              <svg class="absolute inset-0 m-auto size-16 text-white/40" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M11.47 3.84a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.06l-8.69-8.69a2.25 2.25 0 0 0-3.18 0l-8.69 8.69a.75.75 0 0 0 1.06 1.06l8.69-8.69Z"
+                ></path>
+                <path
+                  d="m12 5.43 8.16 8.16.09.08v6.2c0 1.04-.84 1.88-1.88 1.88H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.63a1.88 1.88 0 0 1-1.88-1.88v-6.2l.09-.08L12 5.43Z"
+                ></path>
+              </svg>
+              <span class="absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-slate-700">#5</span>
+            </div>
+            <div class="p-5">
+              <p class="text-xl font-bold text-brand-700">R$&nbsp;650.000,00</p>
+              <h3 class="mt-1 line-clamp-1 font-semibold text-slate-900 group-hover:text-brand-700">Apartamento com vista para o mar</h3>
+              <p class="mt-1 line-clamp-2 text-sm text-slate-500">Apartamento em andar alto, com varanda e vista livre para a praia.</p>
+              <div class="mt-4 flex gap-4 border-t border-slate-100 pt-4 text-sm text-slate-600">
+                <span title="Quartos">🛏️ 3</span>
+                <span title="Banheiros">🛁 2</span>
+                <span title="Área">📐 110 m²</span>
+              </div>
+            </div>
+          </a>
+          <a href="imovel.html" class="card group overflow-hidden transition hover:-translate-y-1 hover:shadow-lg">
+            <div class="relative h-48 bg-gradient-to-br from-lime-300 to-emerald-600">
+              <svg class="absolute inset-0 m-auto size-16 text-white/40" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M11.47 3.84a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.06l-8.69-8.69a2.25 2.25 0 0 0-3.18 0l-8.69 8.69a.75.75 0 0 0 1.06 1.06l8.69-8.69Z"
+                ></path>
+                <path
+                  d="m12 5.43 8.16 8.16.09.08v6.2c0 1.04-.84 1.88-1.88 1.88H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.63a1.88 1.88 0 0 1-1.88-1.88v-6.2l.09-.08L12 5.43Z"
+                ></path>
+              </svg>
+              <span class="absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-slate-700">#4</span>
+            </div>
+            <div class="p-5">
+              <p class="text-xl font-bold text-brand-700">R$&nbsp;215.000,00</p>
+              <h3 class="mt-1 line-clamp-1 font-semibold text-slate-900 group-hover:text-brand-700">Studio mobiliado no centro</h3>
+              <p class="mt-1 line-clamp-2 text-sm text-slate-500">
+                Studio compacto e mobiliado, perto do comércio e do transporte público.
+              </p>
+              <div class="mt-4 flex gap-4 border-t border-slate-100 pt-4 text-sm text-slate-600">
+                <span title="Quartos">🛏️ 1</span>
+                <span title="Banheiros">🛁 1</span>
+                <span title="Área">📐 34 m²</span>
+              </div>
+            </div>
+          </a>
+          <a href="imovel.html" class="card group overflow-hidden transition hover:-translate-y-1 hover:shadow-lg">
+            <div class="relative h-48 bg-gradient-to-br from-rose-400 to-fuchsia-600">
+              <svg class="absolute inset-0 m-auto size-16 text-white/40" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M11.47 3.84a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.06l-8.69-8.69a2.25 2.25 0 0 0-3.18 0l-8.69 8.69a.75.75 0 0 0 1.06 1.06l8.69-8.69Z"
+                ></path>
+                <path
+                  d="m12 5.43 8.16 8.16.09.08v6.2c0 1.04-.84 1.88-1.88 1.88H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.63a1.88 1.88 0 0 1-1.88-1.88v-6.2l.09-.08L12 5.43Z"
+                ></path>
+              </svg>
+              <span class="absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-slate-700">#3</span>
+            </div>
+            <div class="p-5">
+              <p class="text-xl font-bold text-brand-700">R$&nbsp;380.000,00</p>
+              <h3 class="mt-1 line-clamp-1 font-semibold text-slate-900 group-hover:text-brand-700">Casa térrea com quintal</h3>
+              <p class="mt-1 line-clamp-2 text-sm text-slate-500">
+                Casa térrea em rua tranquila, com quintal grande e garagem para dois carros.
+              </p>
+              <div class="mt-4 flex gap-4 border-t border-slate-100 pt-4 text-sm text-slate-600">
+                <span title="Quartos">🛏️ 3</span>
+                <span title="Banheiros">🛁 2</span>
+                <span title="Área">📐 125 m²</span>
+              </div>
+            </div>
+          </a>
+          <a href="imovel.html" class="card group overflow-hidden transition hover:-translate-y-1 hover:shadow-lg">
+            <div class="relative h-48 bg-gradient-to-br from-amber-300 to-orange-500">
+              <svg class="absolute inset-0 m-auto size-16 text-white/40" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M11.47 3.84a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.06l-8.69-8.69a2.25 2.25 0 0 0-3.18 0l-8.69 8.69a.75.75 0 0 0 1.06 1.06l8.69-8.69Z"
+                ></path>
+                <path
+                  d="m12 5.43 8.16 8.16.09.08v6.2c0 1.04-.84 1.88-1.88 1.88H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.63a1.88 1.88 0 0 1-1.88-1.88v-6.2l.09-.08L12 5.43Z"
+                ></path>
+              </svg>
+              <span class="absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-slate-700">#2</span>
+            </div>
+            <div class="p-5">
+              <p class="text-xl font-bold text-brand-700">R$&nbsp;1.250.000,00</p>
+              <h3 class="mt-1 line-clamp-1 font-semibold text-slate-900 group-hover:text-brand-700">Cobertura duplex com terraço</h3>
+              <p class="mt-1 line-clamp-2 text-sm text-slate-500">Cobertura duplex com terraço privativo, spa e três vagas de garagem.</p>
+              <div class="mt-4 flex gap-4 border-t border-slate-100 pt-4 text-sm text-slate-600">
+                <span title="Quartos">🛏️ 4</span>
+                <span title="Banheiros">🛁 4</span>
+                <span title="Área">📐 240 m²</span>
+              </div>
+            </div>
+          </a>
+          <a href="imovel.html" class="card group overflow-hidden transition hover:-translate-y-1 hover:shadow-lg">
+            <div class="relative h-48 bg-gradient-to-br from-sky-400 to-indigo-600">
+              <svg class="absolute inset-0 m-auto size-16 text-white/40" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M11.47 3.84a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.06l-8.69-8.69a2.25 2.25 0 0 0-3.18 0l-8.69 8.69a.75.75 0 0 0 1.06 1.06l8.69-8.69Z"
+                ></path>
+                <path
+                  d="m12 5.43 8.16 8.16.09.08v6.2c0 1.04-.84 1.88-1.88 1.88H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.63a1.88 1.88 0 0 1-1.88-1.88v-6.2l.09-.08L12 5.43Z"
+                ></path>
+              </svg>
+              <span class="absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-slate-700">#1</span>
+            </div>
+            <div class="p-5">
+              <p class="text-xl font-bold text-brand-700">R$&nbsp;320.000,00</p>
+              <h3 class="mt-1 line-clamp-1 font-semibold text-slate-900 group-hover:text-brand-700">Apartamento de dois quartos</h3>
+              <p class="mt-1 line-clamp-2 text-sm text-slate-500">Apartamento reformado, com armários planejados e lazer completo.</p>
+              <div class="mt-4 flex gap-4 border-t border-slate-100 pt-4 text-sm text-slate-600">
+                <span title="Quartos">🛏️ 2</span>
+                <span title="Banheiros">🛁 1</span>
+                <span title="Área">📐 62 m²</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mt-20 border-t border-slate-200 bg-white">
+      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:px-6">
+        <span class="flex items-center gap-2"
+          ><svg class="size-5 text-brand-600" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M11.47 3.84a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.06l-8.69-8.69a2.25 2.25 0 0 0-3.18 0l-8.69 8.69a.75.75 0 0 0 1.06 1.06l8.69-8.69Z"
+            ></path>
+            <path
+              d="m12 5.43 8.16 8.16.09.08v6.2c0 1.04-.84 1.88-1.88 1.88H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.63a1.88 1.88 0 0 1-1.88-1.88v-6.2l.09-.08L12 5.43Z"
+            ></path>
+          </svg>
+          Meu Imóvel — PHP Mastery</span
+        >
+        <span>Layout em TailwindCSS 4</span>
+      </div>
+    </footer>
+  </body>
+</html>

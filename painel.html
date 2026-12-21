@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meu Imóvel — Painel</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased">
+    <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/80 backdrop-blur">
+      <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+        <a href="index.html" class="flex items-center gap-2 text-lg font-bold text-slate-900"
+          ><svg class="size-7 text-brand-600" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M11.47 3.84a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.06l-8.69-8.69a2.25 2.25 0 0 0-3.18 0l-8.69 8.69a.75.75 0 0 0 1.06 1.06l8.69-8.69Z"
+            ></path>
+            <path
+              d="m12 5.43 8.16 8.16.09.08v6.2c0 1.04-.84 1.88-1.88 1.88H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.63a1.88 1.88 0 0 1-1.88-1.88v-6.2l.09-.08L12 5.43Z"
+            ></path>
+          </svg>
+          Meu Imóvel</a
+        >
+        <nav class="flex items-center gap-1">
+          <a href="index.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:text-slate-900">Imóveis</a>
+          <a href="painel.html" class="rounded-lg px-3 py-2 text-sm font-medium bg-brand-50 text-brand-700">Painel</a>
+          <span class="ml-2 hidden text-sm text-slate-500 sm:inline">Olá, <b class="text-slate-800">Maria</b></span>
+          <a href="index.html" class="btn btn-ghost ml-2">Sair</a>
+        </nav>
+      </div>
+    </header>
+    <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">Painel de imóveis</h1>
+          <p class="text-sm text-slate-500">Cadastre, edite, remova e envie fotos dos imóveis.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <!-- GET /validar-token -->
+          <span
+            id="status-token"
+            class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium bg-emerald-50 text-emerald-700"
+            ><span class="size-2 rounded-full bg-emerald-500"></span> Token válido</span
+          >
+          <button type="button" command="show-modal" commandfor="dlg-novo" class="btn btn-primary">+ Novo imóvel</button>
+        </div>
+      </div>
+
+      <!-- Estatísticas -->
+      <div class="mt-8 grid gap-4 sm:grid-cols-3">
+        <div class="card p-5">
+          <p class="text-sm text-slate-500">Total de imóveis</p>
+          <p id="st-total" class="mt-1 text-3xl font-bold text-slate-900">6</p>
+        </div>
+        <div class="card p-5">
+          <p class="text-sm text-slate-500">Preço médio</p>
+          <p id="st-media" class="mt-1 text-3xl font-bold text-slate-900">R$&nbsp;617.500,00</p>
+        </div>
+        <div class="card p-5">
+          <p class="text-sm text-slate-500">Área total somada</p>
+          <p id="st-area" class="mt-1 text-3xl font-bold text-slate-900">791 m²</p>
+        </div>
+      </div>
+
+      <!-- Tabela (GET /imoveis) -->
+      <div class="card mt-8 overflow-hidden">
+        <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+          <h2 class="font-semibold text-slate-900">Imóveis cadastrados</h2>
+          <input id="filtro" class="input max-w-xs" placeholder="Filtrar por título…" />
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-50 text-xs font-semibold tracking-wide text-slate-500 uppercase">
+              <tr>
+                <th class="px-5 py-3">#</th>
+                <th class="px-5 py-3">Título</th>
+                <th class="px-5 py-3">Preço</th>
+                <th class="px-5 py-3">Quartos</th>
+                <th class="px-5 py-3">Banheiros</th>
+                <th class="px-5 py-3">Área</th>
+                <th class="px-5 py-3 text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabela" class="divide-y divide-slate-100">
+              <tr class="hover:bg-slate-50">
+                <td class="px-5 py-3 font-mono text-slate-400">6</td>
+                <td class="px-5 py-3">
+                  <a href="imovel.html" class="font-semibold text-slate-900 hover:text-brand-700">Casa com piscina e área gourmet</a>
+                  <p class="line-clamp-1 text-xs text-slate-500">Casa ampla em condomínio fechado, com piscina, churrasqueira e jardim.</p>
+                </td>
+                <td class="px-5 py-3 font-medium whitespace-nowrap">R$&nbsp;890.000,00</td>
+                <td class="px-5 py-3">4</td>
+                <td class="px-5 py-3">3</td>
+                <td class="px-5 py-3 whitespace-nowrap">220 m²</td>
+                <td class="px-5 py-3">
+                  <div class="flex justify-end gap-1">
+                    <button
+                      type="button"
+                      command="show-modal"
+                      commandfor="dlg-upload"
+                      class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                      title="Enviar fotos"
+                    >
+                      📷
+                    </button>
+                    <button
+                      type="button"
+                      command="show-modal"
+                      commandfor="dlg-editar"
+                      class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                      title="Editar"
+                    >
+                      ✏️
+                    </button>
+                    <button type="button" class="rounded-lg p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-700" title="Remover">
+                      🗑️
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="px-5 py-3 font-mono text-slate-400">5</td>
+                <td class="px-5 py-3">
+                  <a href="imovel.html" class="font-semibold text-slate-900 hover:text-brand-700">Apartamento com vista para o mar</a>
+                  <p class="line-clamp-1 text-xs text-slate-500">Apartamento em andar alto, com varanda e vista livre para a praia.</p>
+                </td>
+                <td class="px-5 py-3 font-medium whitespace-nowrap">R$&nbsp;650.000,00</td>
+                <td class="px-5 py-3">3</td>
+                <td class="px-5 py-3">2</td>
+                <td class="px-5 py-3 whitespace-nowrap">110 m²</td>
+                <td class="px-5 py-3">
+                  <div class="flex justify-end gap-1">
+                    <button
+                      type="button"
+                      command="show-modal"
+                      commandfor="dlg-upload"
+                      class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                      title="Enviar fotos"
+                    >
+                      📷
+                    </button>
+                    <button
+                      type="button"
+                      command="show-modal"
+                      commandfor="dlg-editar"
+                      class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                      title="Editar"
+                    >
+                      ✏️
+                    </button>
+                    <button type="button" class="rounded-lg p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-700" title="Remover">
+                      🗑️
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="px-5 py-3 font-mono text-slate-400">4</td>
+                <td class="px-5 py-3">
+                  <a href="imovel.html" class="font-semibold text-slate-900 hover:text-brand-700">Studio mobiliado no centro</a>
+                  <p class="line-clamp-1 text-xs text-slate-500">Studio compacto e mobiliado, perto do comércio e do transporte público.</p>
+                </td>
+                <td class="px-5 py-3 font-medium whitespace-nowrap">R$&nbsp;215.000,00</td>
+                <td class="px-5 py-3">1</td>
+                <td class="px-5 py-3">1</td>
+                <td class="px-5 py-3 whitespace-nowrap">34 m²</td>
+                <td class="px-5 py-3">
+                  <div class="flex justify-end gap-1">
+                    <button
+                      type="button"
+                      command="show-modal"
+                      commandfor="dlg-upload"
+                      class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                      title="Enviar fotos"
+                    >
+                      📷
+                    </button>
+                    <button
+                      type="button"
+                      command="show-modal"
+                      commandfor="dlg-editar"
+                      class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                      title="Editar"
+                    >
+                      ✏️
+                    </button>
+                    <button type="button" class="rounded-lg p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-700" title="Remover">
+                      🗑️
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="px-5 py-3 font-mono text-slate-400">3</td>
+                <td class="px-5 py-3">
+                  <a href="imovel.html" class="font-semibold text-slate-900 hover:text-brand-700">Casa térrea com quintal</a>
+                  <p class="line-clamp-1 text-xs text-slate-500">
+                    Casa térrea em rua tranquila, com quintal grande e garagem para dois carros.
+                  </p>
+                </td>
+                <td class="px-5 py-3 font-medium whitespace-nowrap">R$&nbsp;380.000,00</td>
+                <td class="px-5 py-3">3</td>
+                <td class="px-5 py-3">2</td>
+                <td class="px-5 py-3 whitespace-nowrap">125 m²</td>
+                <td class="px-5 py-3">
+                  <div class="flex justify-end gap-1">
+                    <button
+                      type="button"
+                      command="show-modal"
+                      commandfor="dlg-upload"
+                      class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                      title="Enviar fotos"
+                    >
+                      📷
+                    </button>
+                    <button
+                      type="button"
+                      command="show-modal"
+                      commandfor="dlg-editar"
+                      class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                      title="Editar"
+                    >
+                      ✏️
+                    </button>
+                    <button type="button" class="rounded-lg p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-700" title="Remover">
+                      🗑️
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="px-5 py-3 font-mono text-slate-400">2</td>
+                <td class="px-5 py-3">
+                  <a href="imovel.html" class="font-semibold text-slate-900 hover:text-brand-700">Cobertura duplex com terraço</a>
+                  <p class="line-clamp-1 text-xs text-slate-500">Cobertura duplex com terraço privativo, spa e três vagas de garagem.</p>
+                </td>
+                <td class="px-5 py-3 font-medium whitespace-nowrap">R$&nbsp;1.250.000,00</td>
+                <td class="px-5 py-3">4</td>
+                <td class="px-5 py-3">4</td>
+                <td class="px-5 py-3 whitespace-nowrap">240 m²</td>
+                <td class="px-5 py-3">
+                  <div class="flex justify-end gap-1">
+                    <button
+                      type="button"
+                      command="show-modal"
+                      commandfor="dlg-upload"
+                      class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                      title="Enviar fotos"
+                    >
+                      📷
+                    </button>
+                    <button
+                      type="button"
+                      command="show-modal"
+                      commandfor="dlg-editar"
+                      class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                      title="Editar"
+                    >
+                      ✏️
+                    </button>
+                    <button type="button" class="rounded-lg p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-700" title="Remover">
+                      🗑️
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="px-5 py-3 font-mono text-slate-400">1</td>
+                <td class="px-5 py-3">
+                  <a href="imovel.html" class="font-semibold text-slate-900 hover:text-brand-700">Apartamento de dois quartos</a>
+                  <p class="line-clamp-1 text-xs text-slate-500">Apartamento reformado, com armários planejados e lazer completo.</p>
+                </td>
+                <td class="px-5 py-3 font-medium whitespace-nowrap">R$&nbsp;320.000,00</td>
+                <td class="px-5 py-3">2</td>
+                <td class="px-5 py-3">1</td>
+                <td class="px-5 py-3 whitespace-nowrap">62 m²</td>
+                <td class="px-5 py-3">
+                  <div class="flex justify-end gap-1">
+                    <button
+                      type="button"
+                      command="show-modal"
+                      commandfor="dlg-upload"
+                      class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                      title="Enviar fotos"
+                    >
+                      📷
+                    </button>
+                    <button
+                      type="button"
+                      command="show-modal"
+                      commandfor="dlg-editar"
+                      class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                      title="Editar"
+                    >
+                      ✏️
+                    </button>
+                    <button type="button" class="rounded-lg p-2 text-slate-500 hover:bg-rose-50 hover:text-rose-700" title="Remover">
+                      🗑️
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <!-- Modal: novo imóvel (POST /imoveis) -->
+    <dialog id="dlg-novo" class="m-auto w-full max-w-3xl rounded-2xl p-0 shadow-2xl backdrop:bg-slate-900/50">
+      <form id="form-novo" method="dialog" class="p-6">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-bold text-slate-900">Novo imóvel</h2>
+          <button type="button" command="close" commandfor="dlg-novo" class="text-2xl leading-none text-slate-400 hover:text-slate-700">
+            ×
+          </button>
+        </div>
+
+        <fieldset class="mt-6 grid gap-4 sm:grid-cols-6">
+          <legend class="mb-2 text-xs font-semibold tracking-wide text-slate-500 uppercase">Dados do imóvel</legend>
+          <div class="sm:col-span-4"><label class="label">Título</label><input class="input" name="titulo" required="" /></div>
+          <div class="sm:col-span-2">
+            <label class="label">Slug</label><input class="input" name="slug" required="" placeholder="gerado-do-titulo" />
+          </div>
+          <div class="sm:col-span-6"><label class="label">Descrição curta</label><input class="input" name="descricao" required="" /></div>
+          <div class="sm:col-span-6"><label class="label">Conteúdo</label><textarea class="input" name="conteudo" rows="3"></textarea></div>
+          <div class="sm:col-span-2">
+            <label class="label">Preço (R$)</label><input class="input" name="price" type="number" step="0.01" min="0" required="" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="label">Área útil (m²)</label><input class="input" name="imovel_area" type="number" min="0" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="label">Área total (m²)</label><input class="input" name="total_imovel_area" type="number" min="0" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="label">Quartos</label><input class="input" name="quartos" type="number" min="0" value="1" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="label">Banheiros</label><input class="input" name="banheiros" type="number" min="0" value="1" />
+          </div>
+          <div class="sm:col-span-1">
+            <label class="label">Cidade ID</label><input class="input" name="cidade_id" type="number" min="1" value="1" required="" />
+          </div>
+          <div class="sm:col-span-1">
+            <label class="label">Estado ID</label><input class="input" name="estado_id" type="number" min="1" value="1" required="" />
+          </div>
+        </fieldset>
+
+        <fieldset class="mt-6 grid gap-4 sm:grid-cols-6">
+          <legend class="mb-2 text-xs font-semibold tracking-wide text-slate-500 uppercase">Endereço</legend>
+          <div class="sm:col-span-4">
+            <label class="label">Logradouro</label><input class="input" name="endereco.endereco" required="" />
+          </div>
+          <div class="sm:col-span-2"><label class="label">Número</label><input class="input" name="endereco.numero" required="" /></div>
+          <div class="sm:col-span-4"><label class="label">Bairro</label><input class="input" name="endereco.bairro" required="" /></div>
+          <div class="sm:col-span-2">
+            <label class="label">CEP</label><input class="input" name="endereco.cep" required="" placeholder="00000000" />
+          </div>
+        </fieldset>
+
+        <div class="mt-8 flex justify-end gap-2">
+          <button type="button" command="close" commandfor="dlg-novo" class="btn btn-ghost">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar imóvel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Modal: editar (PUT /imoveis/{id}) -->
+    <dialog id="dlg-editar" class="m-auto w-full max-w-lg rounded-2xl p-0 shadow-2xl backdrop:bg-slate-900/50">
+      <form id="form-editar" method="dialog" class="p-6">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-bold text-slate-900">Editar imóvel <span id="editar-id" class="text-slate-400">#6</span></h2>
+          <button type="button" command="close" commandfor="dlg-editar" class="text-2xl leading-none text-slate-400 hover:text-slate-700">
+            ×
+          </button>
+        </div>
+        <p class="mt-1 text-xs text-slate-500">A API atualmente permite editar apenas título e descrição.</p>
+        <div class="mt-6 space-y-4">
+          <div>
+            <label class="label">Título</label><input class="input" name="titulo" value="Casa com piscina e área gourmet" required="" />
+          </div>
+          <div>
+            <label class="label">Descrição</label
+            ><textarea class="input" name="descricao" rows="3" required="">
+Casa ampla em condomínio fechado, com piscina, churrasqueira e jardim.</textarea>
+          </div>
+        </div>
+        <div class="mt-8 flex justify-end gap-2">
+          <button type="button" command="close" commandfor="dlg-editar" class="btn btn-ghost">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar alterações</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Modal: upload de fotos (POST /imoveis-fotos-upload) -->
+    <dialog id="dlg-upload" class="m-auto w-full max-w-lg rounded-2xl p-0 shadow-2xl backdrop:bg-slate-900/50">
+      <form id="form-upload" method="dialog" class="p-6">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-bold text-slate-900">Fotos do imóvel <span id="upload-id" class="text-slate-400">#6</span></h2>
+          <button type="button" command="close" commandfor="dlg-upload" class="text-2xl leading-none text-slate-400 hover:text-slate-700">
+            ×
+          </button>
+        </div>
+        <label
+          for="fotos"
+          class="mt-6 flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-6 py-10 text-center transition hover:border-brand-500 hover:bg-brand-50"
+        >
+          <svg class="size-10 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="m2.25 15.75 5.16-5.16a2.25 2.25 0 0 1 3.18 0l5.16 5.16m-1.5-1.5 1.41-1.41a2.25 2.25 0 0 1 3.18 0l2.91 2.91m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
+            ></path>
+          </svg>
+          <span class="mt-2 text-sm font-semibold text-slate-700">Clique para selecionar as fotos</span>
+          <span class="text-xs text-slate-500">JPG ou PNG · múltiplos arquivos</span>
+          <input id="fotos" name="fotos" type="file" accept="image/*" multiple="" class="sr-only" />
+        </label>
+        <div id="preview" class="mt-4 grid grid-cols-4 gap-2"></div>
+        <div class="mt-8 flex justify-end gap-2">
+          <button type="button" command="close" commandfor="dlg-upload" class="btn btn-ghost">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Enviar fotos</button>
+        </div>
+      </form>
+    </dialog>
+
+    <footer class="mt-20 border-t border-slate-200 bg-white">
+      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:px-6">
+        <span class="flex items-center gap-2"
+          ><svg class="size-5 text-brand-600" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M11.47 3.84a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.06l-8.69-8.69a2.25 2.25 0 0 0-3.18 0l-8.69 8.69a.75.75 0 0 0 1.06 1.06l8.69-8.69Z"
+            ></path>
+            <path
+              d="m12 5.43 8.16 8.16.09.08v6.2c0 1.04-.84 1.88-1.88 1.88H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.63a1.88 1.88 0 0 1-1.88-1.88v-6.2l.09-.08L12 5.43Z"
+            ></path>
+          </svg>
+          Meu Imóvel — PHP Mastery</span
+        >
+        <span>Layout em TailwindCSS 4</span>
+      </div>
+    </footer>
+  </body>
+</html>

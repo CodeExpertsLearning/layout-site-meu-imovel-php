@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meu Imóvel — Criar conta</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased">
+    <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/80 backdrop-blur">
+      <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+        <a href="index.html" class="flex items-center gap-2 text-lg font-bold text-slate-900"
+          ><svg class="size-7 text-brand-600" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M11.47 3.84a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.06l-8.69-8.69a2.25 2.25 0 0 0-3.18 0l-8.69 8.69a.75.75 0 0 0 1.06 1.06l8.69-8.69Z"
+            ></path>
+            <path
+              d="m12 5.43 8.16 8.16.09.08v6.2c0 1.04-.84 1.88-1.88 1.88H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.63a1.88 1.88 0 0 1-1.88-1.88v-6.2l.09-.08L12 5.43Z"
+            ></path>
+          </svg>
+          Meu Imóvel</a
+        >
+        <nav class="flex items-center gap-1">
+          <a href="index.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:text-slate-900">Imóveis</a>
+
+          <a href="login.html" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:text-slate-900">Entrar</a
+          ><a href="cadastro.html" class="btn btn-primary ml-2">Criar conta</a>
+        </nav>
+      </div>
+    </header>
+    <main class="flex min-h-[calc(100vh-4rem)] items-center justify-center px-4 py-12">
+      <!-- POST /cadastro -->
+      <form id="form-cadastro" action="painel.html" class="card w-full max-w-xl p-8">
+        <h1 class="text-2xl font-bold text-slate-900">Crie sua conta</h1>
+        <p class="mt-1 text-sm text-slate-500">Anuncie e gerencie seus imóveis gratuitamente.</p>
+
+        <div id="erro" class="mt-6 hidden rounded-lg bg-rose-50 px-4 py-3 text-sm text-rose-700"></div>
+
+        <div class="mt-6 grid gap-4 sm:grid-cols-2">
+          <div>
+            <label class="label" for="nome">Nome</label>
+            <input class="input" id="nome" required="" />
+          </div>
+          <div>
+            <label class="label" for="sobrenome">Sobrenome</label>
+            <input class="input" id="sobrenome" required="" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="label" for="email">E-mail</label>
+            <input class="input" id="email" type="email" autocomplete="email" required="" />
+          </div>
+          <div>
+            <label class="label" for="telefone">Telefone</label>
+            <input class="input" id="telefone" placeholder="(98) 9999-9999" />
+          </div>
+          <div>
+            <label class="label" for="celular">Celular</label>
+            <input class="input" id="celular" placeholder="(98) 9 9999-9999" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="label" for="senha">Senha</label>
+            <input
+              class="input"
+              id="senha"
+              type="password"
+              minlength="8"
+              autocomplete="new-password"
+              required=""
+              placeholder="Mínimo 8 caracteres"
+            />
+          </div>
+        </div>
+
+        <button class="btn btn-primary mt-6 w-full" type="submit">Criar conta</button>
+        <p class="mt-6 text-center text-sm text-slate-500">
+          Já tem conta? <a href="login.html" class="font-semibold text-brand-700 hover:underline">Entrar</a>
+        </p>
+      </form>
+    </main>
+
+    <footer class="mt-20 border-t border-slate-200 bg-white">
+      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:px-6">
+        <span class="flex items-center gap-2"
+          ><svg class="size-5 text-brand-600" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M11.47 3.84a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.06l-8.69-8.69a2.25 2.25 0 0 0-3.18 0l-8.69 8.69a.75.75 0 0 0 1.06 1.06l8.69-8.69Z"
+            ></path>
+            <path
+              d="m12 5.43 8.16 8.16.09.08v6.2c0 1.04-.84 1.88-1.88 1.88H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.63a1.88 1.88 0 0 1-1.88-1.88v-6.2l.09-.08L12 5.43Z"
+            ></path>
+          </svg>
+          Meu Imóvel — PHP Mastery</span
+        >
+        <span>Layout em TailwindCSS 4</span>
+      </div>
+    </footer>
+  </body>
+</html>
